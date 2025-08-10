@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal Pemerintahan Kota Jepara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+    body {
+      font-family: 'Montserrat', sans-serif;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(20px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-in-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+  <!-- Container full width tanpa max-w -->
+  <div class="w-full bg-white p-8">
+
+    <!-- HERO SECTION -->
+    <section class="relative mb-16 rounded-lg overflow-hidden shadow-md max-w-full">
+
+      <!-- Logo kecil pojok -->
+      <div class="absolute top-6 left-6 z-20">
+        <img src="/public/assets/Logo Jepara.png" alt="Logo Jepara" />
+      </div>
+
+      <!-- Background hero image -->
+      <img src="assets/jepara-pemandangan.jpg" alt="Pemandangan Jepara"
+        class="w-full h-[450px] object-cover brightness-90" />
+
+      <!-- Overlay teks -->
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black/70 flex flex-col items-center justify-center text-center p-6 fade-in z-10">
+        <h1 class="text-5xl font-semibold text-yellow-400 drop-shadow-lg mb-4">Selamat Datang di Kota Jepara</h1>
+        <p class="max-w-3xl text-white/90 text-lg font-medium mb-8">Kota ukir, pantai indah, dan sejarah yang kaya.</p>
+        <div class="flex w-full max-w-md mx-auto">
+          <input type="search" placeholder="Cari informasi..." autocomplete="off"
+            class="flex-1 p-3 rounded-l-md border border-yellow-400 focus:ring-2 focus:ring-yellow-400 focus:outline-none" />
+          <button
+            class="bg-yellow-400 hover:bg-yellow-500 transition px-5 rounded-r-md text-gray-900 font-semibold shadow-md">Cari</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BERITA -->
+    <section id="newsSection" class="py-10 grid md:grid-cols-3 gap-8 px-6 max-w-full">
+      <!-- berita akan dirender dinamis di sini -->
+    </section>
+
+    <!-- MENU CEPAT -->
+    <section class="bg-yellow-400 py-12 mt-16 rounded-lg shadow-lg max-w-full">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-8">
+        <!-- menu tetap -->
+        <a href="pages/pemerintahan.html" target="_blank" class="group bg-white p-6 rounded-lg text-center text-yellow-700 hover:bg-yellow-200 hover:scale-105 transition-transform duration-300 block shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-4 text-yellow-700 group-hover:text-yellow-900 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M4 10l8-6 8 6M5 20h14a1 1 0 001-1v-9H4v9a1 1 0 001 1z" />
+          </svg>
+          <span class="text-xl font-semibold">Pemerintahan</span>
+        </a>
+        <a href="pages/agenda.html" target="_blank" class="group bg-white p-6 rounded-lg text-center text-yellow-700 hover:bg-yellow-200 hover:scale-105 transition-transform duration-300 block shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-4 text-yellow-700 group-hover:text-yellow-900 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 4h10M5 21h14a2 2 0 002-2V7H3v12a2 2 0 002 2z" />
+          </svg>
+          <span class="text-xl font-semibold">Agenda</span>
+        </a>
+        <a href="pages/wisata.html" target="_blank" class="group bg-white p-6 rounded-lg text-center text-yellow-700 hover:bg-yellow-200 hover:scale-105 transition-transform duration-300 block shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-4 text-yellow-700 group-hover:text-yellow-900 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7l9 4 9-4M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7M9 21h6" />
+          </svg>
+          <span class="text-xl font-semibold">Wisata</span>
+        </a>
+        <a href="pages/sejarah.html" target="_blank" class="group bg-white p-6 rounded-lg text-center text-yellow-700 hover:bg-yellow-200 hover:scale-105 transition-transform duration-300 block shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-4 text-yellow-700 group-hover:text-yellow-900 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 20l9-5-9-5-9 5 9 5zm0-10V4m0 6l9-5-9-5-9 5 9 5z" />
+          </svg>
+          <span class="text-xl font-semibold">Sejarah</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- EVENT -->
+    <section class="max-w-full mx-auto py-12 px-6">
+      <h2 class="text-3xl font-bold mb-6 text-yellow-700">Agenda Jepara</h2>
+      <ul id="agendaList" class="space-y-4">
+        <!-- agenda akan render dinamis -->
+      </ul>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-yellow-900 text-yellow-100 py-12 mt-16 rounded-lg shadow-inner max-w-full">
+      <div class="grid md:grid-cols-3 gap-8 px-8 max-w-full mx-auto">
+        <div>
+          <h4 class="font-semibold mb-3 text-yellow-300">Tentang Jepara</h4>
+          <p class="text-sm leading-relaxed">Jepara adalah kota ukir dengan pantai-pantai indah dan sejarah panjang.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3 text-yellow-300">Kontak</h4>
+          <p class="text-sm">Email: <a href="mailto:info@jepara.go.id" class="underline hover:text-yellow-200">info@jepara.go.id</a></p>
+          <p class="text-sm mt-1">Telp: <a href="tel:+622912345678" class="underline hover:text-yellow-200">+62 291 12345678</a></p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3 text-yellow-300">Ikuti Kami</h4>
+          <div class="flex gap-5 text-yellow-300 text-2xl">
+            <a href="#" class="hover:text-yellow-400" aria-label="Facebook">📘</a>
+            <a href="#" class="hover:text-yellow-400" aria-label="Twitter">🐦</a>
+            <a href="#" class="hover:text-yellow-400" aria-label="Instagram">📷</a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center text-yellow-300 mt-8 text-sm font-light">&copy; 2025 Pemerintah Kabupaten Jepara. All Rights Reserved.</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Render berita
+    function renderNews(news) {
+      const container = document.getElementById('newsSection');
+      container.innerHTML = '';
+      news.forEach(item => {
+        const article = document.createElement('article');
+        article.className = 'bg-yellow-50 border border-yellow-300 rounded-lg shadow hover:shadow-lg transition p-5 fade-in cursor-pointer';
+        article.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" class="rounded-md mb-4" />
+          <h3 class="font-semibold text-xl text-yellow-700 mb-2">${item.title}</h3>
+          <p class="text-sm text-yellow-900">${item.description}</p>
+        `;
+        container.appendChild(article);
+      });
+    }
+
+    // Render agenda
+    function renderAgenda(agenda) {
+      const ul = document.getElementById('agendaList');
+      ul.innerHTML = '';
+      agenda.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'bg-yellow-50 border border-yellow-300 p-5 rounded-lg shadow hover:shadow-lg transition flex justify-between items-center cursor-pointer font-semibold text-yellow-800';
+        li.textContent = item.title;
+        ul.appendChild(li);
+      });
+    }
+
+    // Fetch data berita dan agenda dari API
+    fetch('/api/content')
+      .then(res => res.json())
+      .then(data => {
+        if (data.news && data.news.length) {
+          renderNews(data.news);
+        }
+        if (data.agenda && data.agenda.length) {
+          renderAgenda(data.agenda);
+        }
+      })
+      .catch(err => console.error('Gagal memuat data:', err));
+  </script>
+</body>
+</html>
+

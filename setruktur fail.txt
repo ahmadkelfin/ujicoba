@@ -1,0 +1,15 @@
+/Jepara
+  index.html
+  admin.html
+  data.json
+  server.js
+  /pages
+    sejarah.html
+    wisata.html
+    pemerintahan.html
+    agenda.html
+  /public
+    /assets
+      Logo Jepara.png
+      jepara-pemandangan.jpg
+      ...

@@ -1,0 +1,21 @@
+{
+  "logo": "assets/Logo Jepara.png",
+  "news": [
+    {
+      "title": "Festival Kartini Jepara",
+      "image": "https://source.unsplash.com/400x250/?festival",
+      "description": "Perayaan tahunan untuk mengenang pahlawan nasional RA Kartini."
+    },
+    {
+      "title": "Wisata Pantai Bandengan",
+      "image": "https://source.unsplash.com/400x250/?beach",
+      "description": "Pantai dengan pasir putih dan ombak yang tenang, cocok untuk keluarga."
+    }
+  ],
+  "menu": [
+    {"name": "Pemerintahan", "url": "pages/pemerintahan.html"},
+    {"name": "Agenda", "url": "pages/agenda.html"},
+    {"name": "Wisata", "url": "pages/wisata.html"},
+    {"name": "Sejarah", "url": "pages/sejarah.html"}
+  ]
+}

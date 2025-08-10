@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard - Pengaturan Berita Jepara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #fef3c7; /* bg-yellow-100 */
+    }
+
+    /* Custom scrollbar for list */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: #fbbf24; /* yellow-400 */
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-yellow-400 text-yellow-900 flex flex-col shadow-lg">
+    <div class="px-6 py-8 text-2xl font-bold border-b border-yellow-600">
+      Admin Panel
+    </div>
+    <nav class="flex-grow px-6 py-4 space-y-3">
+      <button
+        id="tab-berita"
+        class="block w-full text-left font-semibold py-2 px-3 rounded hover:bg-yellow-300 transition bg-yellow-300"
+      >Kelola Berita</button>
+      <button
+        id="tab-agenda"
+        class="block w-full text-left font-semibold py-2 px-3 rounded hover:bg-yellow-300 transition"
+      >Kelola Agenda</button>
+
+      <!-- Daftar Agenda Aktif di Navbar -->
+      <div class="mt-6">
+        <h3 class="font-semibold mb-2">Agenda Aktif</h3>
+        <ul id="navbar-agenda-list" class="max-h-48 overflow-auto space-y-1 text-yellow-900 font-medium border border-yellow-600 rounded p-2 bg-yellow-50">
+          <!-- Agenda aktif muncul di sini -->
+          <li>Tidak ada agenda aktif.</li>
+        </ul>
+      </div>
+    </nav>
+    <div class="px-6 py-4 text-sm border-t border-yellow-600">
+      &copy; 2025 Jepara Admin
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-grow bg-yellow-50 p-10 overflow-auto">
+    <!-- Header -->
+    <header class="mb-8 flex justify-between items-center">
+      <h1 id="main-title" class="text-3xl font-semibold text-yellow-800">Kelola Berita</h1>
+      <a href="index.html" target="_blank"
+        class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-semibold px-5 py-2 rounded shadow transition"
+        >Lihat Situs Utama</a>
+    </header>
+
+    <!-- Content Sections -->
+    <section id="content-berita" class="space-y-8">
+
+      <!-- Form Input Berita -->
+      <div class="bg-yellow-100 p-6 rounded-lg shadow">
+        <h2 class="text-2xl font-semibold text-yellow-700 mb-5">Tambah Berita Baru</h2>
+        <form id="form-berita" class="space-y-5">
+          <div>
+            <label for="title" class="block font-semibold mb-1 text-yellow-900">Judul Berita</label>
+            <input
+              type="text"
+              id="title"
+              required
+              class="w-full rounded border border-yellow-400 px-4 py-2 focus:outline-yellow-600 focus:ring-2 focus:ring-yellow-500"
+            />
+          </div>
+          <div>
+            <label for="description" class="block font-semibold mb-1 text-yellow-900">Deskripsi</label>
+            <textarea
+              id="description"
+              rows="4"
+              required
+              class="w-full rounded border border-yellow-400 px-4 py-2 focus:outline-yellow-600 focus:ring-2 focus:ring-yellow-500"
+            ></textarea>
+          </div>
+          <div>
+            <label for="image" class="block font-semibold mb-1 text-yellow-900">URL Gambar</label>
+            <input
+              type="url"
+              id="image"
+              required
+              class="w-full rounded border border-yellow-400 px-4 py-2 focus:outline-yellow-600 focus:ring-2 focus:ring-yellow-500"
+            />
+          </div>
+          <button
+            type="submit"
+            class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-semibold rounded px-6 py-3 shadow transition"
+          >
+            Tambah Berita
+          </button>
+        </form>
+      </div>
+
+      <!-- List Berita -->
+      <div class="bg-yellow-100 p-6 rounded-lg shadow max-h-[480px] overflow-auto">
+        <h2 class="text-2xl font-semibold text-yellow-700 mb-5">Daftar Berita</h2>
+        <ul id="list-berita" class="space-y-4">
+          <!-- List berita muncul disini -->
+        </ul>
+        <button
+          id="btn-simpan-berita"
+          class="mt-6 bg-yellow-600 hover:bg-yellow-700 text-yellow-100 font-semibold px-6 py-3 rounded shadow transition disabled:opacity-50"
+          disabled
+        >
+          Simpan Semua Berita
+        </button>
+        <p id="msg-berita" class="mt-4 text-yellow-900 font-medium"></p>
+      </div>
+    </section>
+
+    <section id="content-agenda" class="hidden space-y-8">
+
+      <!-- Form Input Agenda -->
+      <div class="bg-yellow-100 p-6 rounded-lg shadow">
+        <h2 class="text-2xl font-semibold text-yellow-700 mb-5">Tambah Agenda Baru</h2>
+        <form id="form-agenda" class="space-y-5">
+          <div>
+            <label for="agenda-title" class="block font-semibold mb-1 text-yellow-900">Judul Agenda</label>
+            <input
+              type="text"
+              id="agenda-title"
+              required
+              class="w-full rounded border border-yellow-400 px-4 py-2 focus:outline-yellow-600 focus:ring-2 focus:ring-yellow-500"
+            />
+          </div>
+          <div>
+            <label for="agenda-description" class="block font-semibold mb-1 text-yellow-900">Deskripsi</label>
+            <textarea
+              id="agenda-description"
+              rows="4"
+              required
+              class="w-full rounded border border-yellow-400 px-4 py-2 focus:outline-yellow-600 focus:ring-2 focus:ring-yellow-500"
+            ></textarea>
+          </div>
+          <div>
+            <label for="agenda-date" class="block font-semibold mb-1 text-yellow-900">Tanggal</label>
+            <input
+              type="date"
+              id="agenda-date"
+              required
+              class="w-full rounded border border-yellow-400 px-4 py-2 focus:outline-yellow-600 focus:ring-2 focus:ring-yellow-500"
+            />
+          </div>
+          <button
+            type="submit"
+            class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-semibold rounded px-6 py-3 shadow transition"
+          >
+            Tambah Agenda
+          </button>
+        </form>
+      </div>
+
+      <!-- List Agenda -->
+      <div class="bg-yellow-100 p-6 rounded-lg shadow max-h-[480px] overflow-auto">
+        <h2 class="text-2xl font-semibold text-yellow-700 mb-5">Daftar Agenda</h2>
+        <ul id="list-agenda" class="space-y-4">
+          <!-- List agenda muncul disini -->
+        </ul>
+        <button
+          id="btn-simpan-agenda"
+          class="mt-6 bg-yellow-600 hover:bg-yellow-700 text-yellow-100 font-semibold px-6 py-3 rounded shadow transition disabled:opacity-50"
+          disabled
+        >
+          Simpan Semua Agenda
+        </button>
+        <p id="msg-agenda" class="mt-4 text-yellow-900 font-medium"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Data arrays for berita and agenda
+    let beritaData = [];
+    let agendaData = [];
+
+    // Tab elements
+    const tabBerita = document.getElementById('tab-berita');
+    const tabAgenda = document.getElementById('tab-agenda');
+    const contentBerita = document.getElementById('content-berita');
+    const contentAgenda = document.getElementById('content-agenda');
+    const mainTitle = document.getElementById('main-title');
+
+    // Toggle tabs
+    function showTab(tab) {
+      if (tab === 'berita') {
+        contentBerita.classList.remove('hidden');
+        contentAgenda.classList.add('hidden');
+        tabBerita.classList.add('bg-yellow-300');
+        tabAgenda.classList.remove('bg-yellow-300');
+        mainTitle.textContent = 'Kelola Berita';
+      } else {
+        contentBerita.classList.add('hidden');
+        contentAgenda.classList.remove('hidden');
+        tabBerita.classList.remove('bg-yellow-300');
+        tabAgenda.classList.add('bg-yellow-300');
+        mainTitle.textContent = 'Kelola Agenda';
+      }
+    }
+
+    tabBerita.addEventListener('click', () => showTab('berita'));
+    tabAgenda.addEventListener('click', () => showTab('agenda'));
+
+    // Render list berita
+    function renderBerita() {
+      const list = document.getElementById('list-berita');
+      list.innerHTML = '';
+      beritaData.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'bg-yellow-50 border border-yellow-300 rounded p-4 flex flex-col md:flex-row md:items-center md:justify-between';
+
+        li.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center gap-4">
+            <img src="${item.image}" alt="${item.title}" class="w-40 rounded shadow-md object-cover" />
+            <div>
+              <h3 class="font-semibold text-yellow-800 text-lg">${item.title}</h3>
+              <p class="text-yellow-900 mt-1">${item.description}</p>
+            </div>
+          </div>
+          <button data-idx="${idx}" aria-label="Hapus Berita" title="Hapus Berita"
+            class="mt-3 md:mt-0 text-red-600 hover:text-red-800 font-bold text-2xl px-3 md:px-5">×</button>
+        `;
+
+        list.appendChild(li);
+      });
+      document.getElementById('btn-simpan-berita').disabled = beritaData.length === 0;
+
+      // Tambah event hapus
+      document.querySelectorAll('#list-berita button[data-idx]').forEach(btn => {
+        btn.onclick = e => {
+          const index = parseInt(e.target.getAttribute('data-idx'));
+          beritaData.splice(index, 1);
+          renderBerita();
+        };
+      });
+    }
+
+    // Render list agenda
+    function renderAgenda() {
+      const list = document.getElementById('list-agenda');
+      list.innerHTML = '';
+      agendaData.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'bg-yellow-50 border border-yellow-300 rounded p-4 flex flex-col md:flex-row md:items-center md:justify-between';
+
+        li.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center gap-4 flex-grow">
+            <div>
+              <h3 class="font-semibold text-yellow-800 text-lg">${item.title}</h3>
+              <p class="text-yellow-900 mt-1">${item.description}</p>
+              <p class="text-yellow-700 mt-1 font-semibold">Tanggal: ${item.date}</p>
+            </div>
+          </div>
+          <button data-idx="${idx}" aria-label="Hapus Agenda" title="Hapus Agenda"
+            class="mt-3 md:mt-0 text-red-600 hover:text-red-800 font-bold text-2xl px-3 md:px-5">×</button>
+        `;
+
+        list.appendChild(li);
+      });
+      document.getElementById('btn-simpan-agenda').disabled = agendaData.length === 0;
+
+      // Tambah event hapus
+      document.querySelectorAll('#list-agenda button[data-idx]').forEach(btn => {
+        btn.onclick = e => {
+          const index = parseInt(e.target.getAttribute('data-idx'));
+          agendaData.splice(index, 1);
+          renderAgenda();
+          loadActiveAgenda(); // Update navbar agenda aktif saat dihapus
+        };
+      });
+    }
+
+    // Load berita dari server
+    function loadBerita() {
+      fetch('/api/content')
+        .then(res => res.json())
+        .then(data => {
+          beritaData = data.news || [];
+          renderBerita();
+        })
+        .catch(() => {
+          beritaData = [];
+          renderBerita();
+        });
+    }
+
+    // Load agenda dari server
+    function loadAgenda() {
+      fetch('/api/agenda')
+        .then(res => res.json())
+        .then(data => {
+          agendaData = data.agenda || [];
+          renderAgenda();
+          loadActiveAgenda(); // juga load agenda aktif di navbar
+        })
+        .catch(() => {
+          agendaData = [];
+          renderAgenda();
+          loadActiveAgenda();
+        });
+    }
+
+    // Event submit berita
+    document.getElementById('form-berita').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = e.target.title.value.trim();
+      const description = e.target.description.value.trim();
+      const image = e.target.image.value.trim();
+
+      if (!title || !description || !image) {
+        alert('Semua kolom berita harus diisi!');
+        return;
+      }
+
+      beritaData.push({ title, description, image });
+      renderBerita();
+      e.target.reset();
+    });
+
+    // Event submit agenda
+    document.getElementById('form-agenda').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = e.target['agenda-title'].value.trim();
+      const description = e.target['agenda-description'].value.trim();
+      const date = e.target['agenda-date'].value;
+
+      if (!title || !description || !date) {
+        alert('Semua kolom agenda harus diisi!');
+        return;
+      }
+
+      agendaData.push({ title, description, date });
+      renderAgenda();
+      loadActiveAgenda(); // Update navbar agenda aktif saat tambah baru
+      e.target.reset();
+    });
+
+    // Simpan berita ke server
+    document.getElementById('btn-simpan-berita').addEventListener('click', () => {
+      const btn = document.getElementById('btn-simpan-berita');
+      const msg = document.getElementById('msg-berita');
+      btn.disabled = true;
+      msg.textContent = 'Menyimpan berita...';
+
+      fetch('/api/content', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ news: beritaData }),
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            msg.textContent = 'Berita berhasil disimpan!';
+          } else {
+            msg.textContent = 'Gagal menyimpan berita.';
+          }
+          btn.disabled = false;
+        })
+        .catch(() => {
+          msg.textContent = 'Gagal menyimpan berita.';
+          btn.disabled = false;
+        });
+    });
+
+    // Simpan agenda ke server
+    document.getElementById('btn-simpan-agenda').addEventListener('click', () => {
+      const btn = document.getElementById('btn-simpan-agenda');
+      const msg = document.getElementById('msg-agenda');
+      btn.disabled = true;
+      msg.textContent = 'Menyimpan agenda...';
+
+      fetch('/api/agenda', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ agenda: agendaData }),
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            msg.textContent = 'Agenda berhasil disimpan!';
+          } else {
+            msg.textContent = 'Gagal menyimpan agenda.';
+          }
+          btn.disabled = false;
+        })
+        .catch(() => {
+          msg.textContent = 'Gagal menyimpan agenda.';
+          btn.disabled = false;
+        });
+    });
+
+    // Load dan render agenda aktif di navbar
+    function loadActiveAgenda() {
+      fetch('/api/agenda')
+        .then(res => res.json())
+        .then(data => {
+          const agendas = data.agenda || [];
+          const now = new Date();
+
+          // Filter agenda yang belum lewat tanggal (durasi aktif)
+          const activeAgendas = agendas.filter(item => {
+            const agendaDate = new Date(item.date);
+            return agendaDate >= now;
+          });
+
+          renderActiveAgenda(activeAgendas);
+        })
+        .catch(() => {
+          renderActiveAgenda([]);
+        });
+    }
+
+    function renderActiveAgenda(agendaList) {
+      const container = document.getElementById('navbar-agenda-list');
+      container.innerHTML = '';
+
+      if (agendaList.length === 0) {
+        container.innerHTML = '<li>Tidak ada agenda aktif.</li>';
+        return;
+      }
+
+      agendaList.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'cursor-pointer hover:text-yellow-700';
+        li.textContent = `${item.title} (${item.date})`;
+        container.appendChild(li);
+      });
+    }
+
+    // Load default tab dan data saat halaman dibuka
+    showTab('berita');
+    loadBerita();
+    loadAgenda();
+  </script>
+</body>
+
+</html>
+<ul id="newsList"></ul>
+<ul id="agendaList"></ul>
+<button onclick="updateFromWP()">Update Data dari WordPress</button>

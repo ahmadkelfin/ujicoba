@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agenda Lengkap - Jepara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #fff8dc;
+      color: #4b2e05;
+    }
+    h1 {
+      color: #b45309;
+      font-weight: 700;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="bg-yellow-400 py-6 shadow-md">
+    <div class="container flex items-center justify-between">
+      <img src="../assets/Logo Jepara.png" alt="Logo Jepara" class="w-20" />
+      <h1 class="text-3xl font-semibold text-yellow-900">Agenda Lengkap Jepara</h1>
+      <a href="index.html" class="bg-yellow-600 text-yellow-100 px-4 py-2 rounded hover:bg-yellow-700 transition">Kembali</a>
+    </div>
+  </header>
+
+  <main class="container mt-8">
+    <ul id="agenda-list" class="space-y-6">
+      <!-- Agenda akan dimuat disini -->
+    </ul>
+  </main>
+
+  <script>
+    async function loadAllAgenda() {
+      try {
+        const res = await fetch('/api/agenda');
+        if (!res.ok) throw new Error('Gagal memuat data agenda');
+        const data = await res.json();
+        const agendas = data.agenda || [];
+        const list = document.getElementById('agenda-list');
+        if (agendas.length === 0) {
+          list.innerHTML = '<li class="text-yellow-700 font-semibold">Belum ada agenda.</li>';
+          return;
+        }
+        list.innerHTML = '';
+        agendas.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'bg-yellow-50 p-4 rounded border border-yellow-300 shadow hover:shadow-md transition cursor-pointer';
+          li.innerHTML = `
+            <h2 class="text-xl font-semibold text-yellow-800">${item.title}</h2>
+            <p class="text-yellow-900">${item.description}</p>
+            <p class="text-yellow-700 font-semibold mt-2">Tanggal: ${item.date}</p>
+          `;
+          list.appendChild(li);
+        });
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+    loadAllAgenda();
+  </script>
+
+</body>
+</html>

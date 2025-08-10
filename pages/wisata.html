@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wisata Kota Jepara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@600&display=swap');
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #fff;
+      color: #5c5b58; /* abu gelap hangat */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      /* gradasi kuning hangat */
+      box-shadow: 0 4px 8px rgba(251, 191, 36, 0.5);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 5px solid #d97706; /* kuning oranye */
+    }
+
+    header img {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      border: 4px solid #fcd34d; /* kuning muda */
+      box-shadow: 0 3px 8px rgba(252, 211, 77, 0.7);
+      transition: transform 0.3s ease;
+    }
+
+    header img:hover {
+      transform: scale(1.12);
+    }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: #92400e; /* coklat hangat */
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      margin: 0;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2.5rem auto 4rem;
+      padding: 0 1.25rem;
+      flex-grow: 1;
+    }
+
+    h2.section-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 2.25rem;
+      color: #b45309; /* kuning tua */
+      border-left: 7px solid #fbbf24; /* kuning cerah */
+      padding-left: 1.2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 1px 2px 10px rgba(251, 191, 36, 0.3);
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.25rem;
+    }
+
+    article.card {
+      background: #fff7ed; /* kuning sangat lembut */
+      border-radius: 20px;
+      box-shadow: 0 8px 15px rgba(245, 158, 11, 0.15);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    article.card:hover {
+      transform: translateY(-15px) scale(1.05);
+      box-shadow: 0 25px 35px rgba(245, 158, 11, 0.3);
+      border-color: #fbbf24;
+    }
+
+    article.card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-bottom: 5px solid #fbbf24;
+      transition: border-color 0.35s ease;
+      border-radius: 0 0 20px 20px;
+    }
+
+    article.card:hover img {
+      border-color: #d97706;
+    }
+
+    article.card h3 {
+      font-family: 'Poppins', sans-serif;
+      margin: 1.2rem 1.3rem 0.35rem;
+      font-size: 1.5rem;
+      color: #92400e;
+      flex-grow: 0;
+    }
+
+    article.card p {
+      margin: 0 1.3rem 1.75rem;
+      color: #7c2d12;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      flex-grow: 1;
+      font-weight: 500;
+    }
+
+    footer {
+      background: #b45309;
+      /* coklat oranye hangat */
+      color: #fef3c7;
+      padding: 1.75rem 1rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: inset 0 8px 10px rgba(180, 83, 9, 0.7);
+      user-select: none;
+      margin-top: auto;
+      border-top-left-radius: 25px;
+      border-top-right-radius: 25px;
+    }
+
+    article.card:focus {
+      outline: 4px solid #fbbf24;
+      outline-offset: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="../assets/Logo Jepara.png" alt="Logo Jepara" />
+    <h1>Wisata Kota Jepara</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="section-title">Destinasi Wisata Populer</h2>
+      <div class="grid-container" role="list">
+        <article class="card" tabindex="0" role="listitem" aria-label="Pantai Bandengan">
+          <img src="https://source.unsplash.com/600x400/?beach" alt="Pantai Bandengan" />
+          <h3>Pantai Bandengan</h3>
+          <p>Pantai pasir putih dengan ombak tenang, cocok untuk keluarga.</p>
+        </article>
+
+        <article class="card" tabindex="0" role="listitem" aria-label="Hutan Mangrove">
+          <img src="https://source.unsplash.com/600x400/?forest" alt="Hutan Mangrove" />
+          <h3>Hutan Mangrove</h3>
+          <p>Ekosistem mangrove yang asri dan edukatif.</p>
+        </article>
+
+        <article class="card" tabindex="0" role="listitem" aria-label="Danau Alam">
+          <img src="https://source.unsplash.com/600x400/?lake" alt="Danau Alam" />
+          <h3>Danau Alam</h3>
+          <p>Tempat yang cocok untuk rekreasi dan menikmati pemandangan air.</p>
+        </article>
+
+        <article class="card" tabindex="0" role="listitem" aria-label="Bukit Panorama">
+          <img src="https://source.unsplash.com/600x400/?hill" alt="Bukit Panorama" />
+          <h3>Bukit Panorama</h3>
+          <p>Pemandangan hijau yang memukau, cocok untuk hiking dan fotografi.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Pemerintah Kabupaten Jepara
+  </footer>
+</body>
+
+</html>
